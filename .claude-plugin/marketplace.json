@@ -1,5 +1,5 @@
 {
-  "name": "usage-meter",
+  "name": "nest-egg",
   "description": "Usage statistics for Claude Code. Auto keep-warm is on by default and uses quota. 家底用量统计，自动保温默认开启，会消耗额度。",
   "owner": {
     "name": "nest-egg contributors"

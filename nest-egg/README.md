@@ -5,9 +5,9 @@ See your usage while you work in the Claude desktop app's Code tab: how full the
 [简体中文说明](README.zh-CN.md)
 
 > [!IMPORTANT]
-> **Automatic keep-warm is on by default in 0.10.1.** Each session can renew up to five times per idle period. Claude Code resends the previous main request's context to the model. This can use subscription quota or incur charges. For statistics only, run `/nest-egg warm auto off` after installing.
+> **Automatic keep-warm is on by default in 0.11.0.** Each session can renew up to five times per idle period. Claude Code resends the previous main request's context to the model. This can use subscription quota or incur charges. For statistics only, run `/nest-egg warm auto off` after installing.
 >
-> Local records starts in **Live only** mode. It controls file access independently of keep-warm. Upgrades respect saved off settings. If you switch marketplaces, check your settings with `/nest-egg warm auto`.
+> **Local records** defaults to **Live only**. It controls file access independently of keep-warm. Upgrades within the same marketplace respect saved off settings. If you switch marketplaces, check your settings with `/nest-egg warm auto`.
 
 ## What you get
 
@@ -26,14 +26,28 @@ You can turn off or trim every part in the settings panel, and drag the items of
 
 Use the Claude Code CLI and a local session in the Claude desktop app’s Code tab. The plugin has been tested in isolation on macOS with Claude Code 2.1.353 and 2.1.358. Windows is untested.
 
-Clone or extract the full repository into a directory you intend to keep as a local marketplace. From the repository root containing `.claude-plugin/marketplace.json`, run these commands in a terminal. Keep the trailing slash in the first command.
+If you installed 0.10.x, [migrate the old installation](#migrate-from-an-older-marketplace) first. Clone or extract the full repository into a directory you intend to keep as a local marketplace. From the repository root containing `.claude-plugin/marketplace.json`, run these commands in a terminal. Keep the trailing slash in the first command.
 
 ```sh
 claude plugin marketplace add ./
-claude plugin install nest-egg@usage-meter
+claude plugin install nest-egg@nest-egg
 ```
 
 Open a new local Code session in the desktop app.
+
+### Migrate from an older marketplace
+
+Version 0.11.0 names the marketplace `nest-egg`. Skip these steps if the installed ID is already `nest-egg@nest-egg`.
+
+1. Note your preferences, stop automatic keep-warm in the old version and close its sessions to avoid duplicate requests.
+2. Run `claude plugin list` and `claude plugin marketplace list` to check the old ID, scope and source. For a default user installation, replace `OLD_NAME` below with the old marketplace name. Remove the marketplace only if it points to the old nest-egg repository and contains no other plugins you need.
+
+   ```sh
+   claude plugin uninstall nest-egg@OLD_NAME --keep-data
+   claude plugin marketplace remove OLD_NAME --scope user
+   ```
+
+3. Follow the [install steps](#install). The `--keep-data` flag preserves the old data directory. The new ID may start with fresh settings. Review local records and keep-warm with `/nest-egg settings` in a new session. For statistics only, run `/nest-egg warm auto off` first.
 
 ## Use
 

@@ -5,9 +5,9 @@
 [English](README.md)
 
 > [!IMPORTANT]
-> **0.10.1 默认开启自动保温。** 每个会话每段空闲最多成功续期 5 次。Claude Code 会重发上一次主请求的上下文，可能消耗订阅额度或产生费用。只需要统计时，安装后先运行 `/nest-egg 保温 自动 关`。
+> **0.11.0 默认开启自动保温。** 每个会话每段空闲最多成功续期 5 次。Claude Code 会重发上一次主请求的上下文，可能消耗订阅额度或产生费用。只需要统计时，安装后先运行 `/nest-egg 保温 自动 关`。
 >
-> 本机记录默认选「仅实时」。该设置与保温分开控制。升级时保留已保存的关闭选择，切换插件来源后请检查 `/nest-egg 保温 自动`。
+> 本机记录默认选「仅实时」。该设置与保温分开控制。同一插件源内升级会保留已保存的关闭选择，切换插件来源后请检查 `/nest-egg 保温 自动`。
 
 ## 有什么
 
@@ -26,14 +26,28 @@
 
 需要 Claude Code 命令行，以及 Claude 桌面应用 Code 标签页里的本机会话。已在 macOS 上用 2.1.353 和 2.1.358 两个引擎做隔离验证。Windows 尚未实测。
 
-克隆或解压完整仓库后，进入包含 `.claude-plugin/marketplace.json` 的仓库根目录。保留这个目录作为本机插件源。在终端执行以下命令，第一条的末尾需要斜杠。
+已安装过 0.10.x 的用户请先[迁移旧版](#从旧版迁移)。首次安装时，克隆或解压完整仓库，进入包含 `.claude-plugin/marketplace.json` 的仓库根目录。保留这个目录作为本机插件源。在终端执行以下命令，第一条的末尾需要斜杠。
 
 ```sh
 claude plugin marketplace add ./
-claude plugin install nest-egg@usage-meter
+claude plugin install nest-egg@nest-egg
 ```
 
 安装后，在桌面应用的 Code 标签页新建本机会话。
+
+### 从旧版迁移
+
+0.11.0 把插件源改为 `nest-egg`，安装标识变为 `nest-egg@nest-egg`。已使用这个标识的用户可以跳过以下步骤。
+
+1. 记下原来的设置，停止旧会话的自动保温并关闭旧会话，避免新旧版本同时发送请求。
+2. 运行 `claude plugin list` 和 `claude plugin marketplace list`，核对旧版家底的完整标识、安装范围和插件源路径。如果是默认的用户级安装，用实际名称替换下方的「旧源名」。仅当插件源确实指向旧版家底且不含其他需要的插件时才移除它。
+
+   ```sh
+   claude plugin uninstall nest-egg@旧源名 --keep-data
+   claude plugin marketplace remove 旧源名 --scope user
+   ```
+
+3. 按[安装](#安装)步骤安装新版本。`--keep-data` 保留旧插件的数据目录，新标识可能不会沿用旧设置。在新会话中用 `/nest-egg 设置` 核对记录范围和保温状态。只看统计时，先运行 `/nest-egg 保温 自动 关`。
 
 ## 怎么用
 
