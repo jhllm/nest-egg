@@ -1,0 +1,14 @@
+{
+  "name": "usage-meter",
+  "description": "Usage statistics for Claude Code. Auto keep-warm is on by default and uses quota. 家底用量统计，自动保温默认开启，会消耗额度。",
+  "owner": {
+    "name": "nest-egg contributors"
+  },
+  "plugins": [
+    {
+      "name": "nest-egg",
+      "source": "./nest-egg",
+      "description": "Usage, limits, cost estimates and cache countdown in Claude Code. Automatic keep-warm is on by default and resends context, using quota. 家底显示用量、限额、费用估算和缓存倒计时。自动保温默认开启，会重发上下文并消耗额度。"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# Local configuration and credentials
+.claude/
+.claude.json
+.claude.local.md
+CLAUDE.local.md
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
+
+# Session files, caches and editor state
+*.jsonl
+*.log
+*.sqlite*
+*.db
+*.bak
+*.swp
+*.tmp
+.DS_Store
+._*
+.vscode/
+.idea/
+__pycache__/
+node_modules/
+
+# Generated files and local checks
+nest-egg/.claude-plugin/types/
+.verify-*/
+.preview-*/
+/release/
+*.zip
